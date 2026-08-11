@@ -152,8 +152,8 @@ java_library {
 genrule {
     name: "brotli-fuzzer-corpus",
     srcs: ["java/org/brotli/integration/fuzz_data.zip"],
-    cmd: "mkdir -p $(genDir)/c/fuzz && " +
-        "unzip -q $(in) -d $(genDir)/c/fuzz",
+    tools: ["zipsync"],
+    cmd: "$(location zipsync) -d $(genDir)/c/fuzz $(in)",
     out: [
         "c/fuzz/04bdd9f35a2881027adddb039026623cd2e86664",
         "c/fuzz/04dc2c1dc1f4612d4dc4892f4444983f2064c252",
